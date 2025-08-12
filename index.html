@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El Rico Sabor - Restaurante Peruano</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --main-bg: #b2e7f5;
+      --deep-blue: #0893c6;
+      --mid-blue: #1eb2b9;
+      --surface-blue: #b2e7f5;
+      --accent: #27b2b9;
+      --highlight: #ffe9b7;
+      --text: #262626;
+      --logo-bg: #e9fbff;
+      --logo-border: #27b2b9;
+      --dish-bg: #fff;
+    }
+    body {
+      background: var(--main-bg);
+      font-family: 'Montserrat', Arial, sans-serif;
+      margin: 0;
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .sea-bg {
+      position: fixed;
+      left: 0; top: 0;
+      width: 100vw; height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: linear-gradient(to bottom, #b2e7f5 0%, #1789ad 65%, #085c7b 100%);
+    }
+    .sea-surface {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 200vw;
+      height: 180px;
+      background: url('data:image/svg+xml;utf8,<svg width="800" height="180" xmlns="http://www.w3.org/2000/svg"><path d="M0,60 Q100,100 200,60 T400,60 T600,100 T800,60 V180 H0 Z" fill="%23fff" fill-opacity="0.18"/><path d="M0,110 Q100,160 200,110 T400,110 T600,170 T800,110 V180 H0 Z" fill="%23fff" fill-opacity="0.11"/></svg>');
+      background-size: cover;
+      opacity: 0.5;
+      animation: surfaceMove 20s linear infinite;
+    }
+    @keyframes surfaceMove {
+      0% { left: 0;}
+      100% { left: -100vw;}
+    }
+    .bubble {
+      position: absolute;
+      bottom: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.20);
+      animation: bubbleUp linear infinite;
+    }
+    .bubble1 { width: 14px; height: 14px; left: 10vw; animation-duration: 6s; animation-delay: 1.2s;}
+    .bubble2 { width: 8px; height: 8px; left: 30vw; animation-duration: 5s; animation-delay: 3s;}
+    .bubble3 { width: 10px; height: 10px; left: 60vw; animation-duration: 7s; animation-delay: 2s;}
+    .bubble4 { width: 18px; height: 18px; left: 80vw; animation-duration: 8s; animation-delay: 0.5s;}
+    .bubble5 { width: 7px; height: 7px; left: 55vw; animation-duration: 6.5s; animation-delay: 4s;}
+    @keyframes bubbleUp {
+      from { bottom: -30px; opacity: 0.7;}
+      80% { opacity: 0.7;}
+      to { bottom: 105vh; opacity: 0;}
+    }
+    .seahorse {
+      position: absolute;
+      z-index: 2;
+      width: 60px;
+      height: 110px;
+      opacity: 0.94;
+      pointer-events: none;
+      will-change: transform;
+      filter: drop-shadow(0 3px 10px #0f658a33);
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+    .seahorse1 { left: 12vw; top: 75vh; animation: seahorseSwim1 19s linear infinite;}
+    .seahorse2 { left: 42vw; top: 85vh; animation: seahorseSwim2 23s linear infinite;}
+    .seahorse3 { left: 72vw; top: 80vh; animation: seahorseSwim3 21s linear infinite;}
+    .seahorse4 { left: 25vw; top: 78vh; animation: seahorseSwim4 16s linear infinite;}
+    @keyframes seahorseSwim1 {
+      0% { transform: translateY(0) scale(0.95);}
+      14% { transform: translateY(-14vh) scale(1);}
+      28% { transform: translateY(-19vh) scale(1.08);}
+      42% { transform: translateY(-29vh) scale(1);}
+      60% { transform: translateY(-35vh) scale(1.12);}
+      100% { transform: translateY(-80vh) scale(1);}
+    }
+    @keyframes seahorseSwim2 {
+      0% { transform: translateY(0) scale(1.05);}
+      18% { transform: translateY(-18vh) scale(1);}
+      37% { transform: translateY(-27vh) scale(1.10);}
+      51% { transform: translateY(-45vh) scale(1.06);}
+      100% { transform: translateY(-90vh) scale(1);}
+    }
+    @keyframes seahorseSwim3 {
+      0% { transform: translateY(0) scale(1);}
+      22% { transform: translateY(-15vh) scale(1.05);}
+      38% { transform: translateY(-25vh) scale(1.13);}
+      57% { transform: translateY(-38vh) scale(1.07);}
+      100% { transform: translateY(-95vh) scale(1);}
+    }
+    @keyframes seahorseSwim4 {
+      0% { transform: translateY(0) scale(1);}
+      27% { transform: translateY(-13vh) scale(1.06);}
+      45% { transform: translateY(-25vh) scale(1.09);}
+      100% { transform: translateY(-79vh) scale(1);}
+    }
+    @media (max-width: 600px) {
+      .sea-surface { height: 80px;}
+      .seahorse { width: 32px; height: 57px;}
+    }
+
+    header, .dishes-section, .info-section, .map-section, footer {
+      position: relative;
+      z-index: 3;
+    }
+    header {
+      text-align: center;
+      padding-top: 2rem;
+      padding-bottom: 1rem;
+    }
+    .logo {
+      display: inline-block;
+      background: var(--logo-bg);
+      border: 4px solid var(--logo-border);
+      border-radius: 50%;
+      width: 116px;
+      height: 116px;
+      position: relative;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 24px rgba(30,178,185,0.13);
+      animation: bounceIn 1.2s;
+      z-index: 4;
+    }
+    .logo-svg {
+      width: 96px;
+      height: 96px;
+      position: absolute;
+      top: 10px; left: 10px;
+      z-index: 1;
+    }
+    .logo-initials {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      color: var(--accent);
+      font-size: 2.4rem;
+      font-weight: bold;
+      z-index: 2;
+      text-shadow: 0 2px 10px #fff, 0 2px 14px #27b2b970;
+      letter-spacing: 0.15em;
+      pointer-events: none;
+      font-family: 'Montserrat', Arial, sans-serif;
+    }
+    @keyframes bounceIn {
+      0% { transform: scale(0.2); opacity: 0; }
+      50% { transform: scale(1.13); opacity: 1; }
+      75% { transform: scale(0.96);}
+      100% { transform: scale(1);}
+    }
+    .title {
+      font-size: 2.7rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.25em;
+      letter-spacing: 0.04em;
+      text-shadow: 0 2px 8px #ffe08244;
+    }
+    .subtitle {
+      font-size: 1.18rem;
+      color: #555;
+      margin-bottom: 1.2em;
+    }
+    .dishes-section {
+      margin: 2.4rem auto 1.9rem auto;
+      max-width: 1024px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 2rem;
+      justify-content: center;
+    }
+    .dish {
+      background: var(--dish-bg);
+      border-radius: 22px;
+      box-shadow: 0 2px 32px rgba(30,178,185,0.09);
+      padding: 1.1rem 1rem 1.7rem 1rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.22s;
+      cursor: pointer;
+      animation: fadeInUp 0.95s;
+      border: 1px solid #e7e7e7;
+    }
+    .dish:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 6px 36px rgba(39,178,185,0.15);
+      background: var(--highlight);
+    }
+    .dish img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      margin-bottom: 0.8rem;
+      border: 3px solid var(--accent);
+      box-shadow: 0 2px 10px #27b2b955;
+      object-fit: cover;
+      animation: dishAnim 2.5s infinite alternate;
+      background: #f8fafd;
+    }
+    .dish:nth-child(2) img { animation-delay: 0.3s; }
+    .dish:nth-child(3) img { animation-delay: 0.6s; }
+    .dish:nth-child(4) img { animation-delay: 0.9s; }
+    .dish:nth-child(5) img { animation-delay: 1.2s; }
+    .dish:nth-child(6) img { animation-delay: 1.5s; }
+    .dish-title {
+      font-size: 1.23rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.36em;
+      letter-spacing: 0.01em;
+    }
+    .dish-desc {
+      font-size: 1rem;
+      color: #444;
+      opacity: 0.93;
+    }
+    .dish-origin {
+      font-size: 0.96em;
+      color: #2196a3;
+      margin-top: 0.4em;
+      font-style: italic;
+      display: block;
+    }
+    @keyframes dishAnim {
+      0% { transform: translateY(0) scale(1); filter: brightness(1);}
+      60% { transform: translateY(-12px) scale(1.08); filter: brightness(1.10);}
+      100% { transform: translateY(0) scale(1);}
+    }
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(32px);}
+      100% { opacity: 1; transform: translateY(0);}
+    }
+    .info-section {
+      text-align: center;
+      margin-top: 2.2rem;
+      margin-bottom: 1.4rem;
+      font-size: 1.08rem;
+    }
+    .info-section span {
+      background: var(--highlight);
+      border-radius: 8px;
+      padding: 0.3em 0.7em;
+      font-weight: 500;
+      color: var(--accent);
+      margin: 0 0.4em;
+    }
+    .map-section {
+      text-align: center;
+      margin-bottom: 2.2rem;
+    }
+    .map-container {
+      display: inline-block;
+      border-radius: 18px;
+      box-shadow: 0 4px 18px #27b2b924;
+      overflow: hidden;
+      border: 2px solid #e9fbff;
+      width: 350px;
+      height: 230px;
+      background: #f8fafd;
+      margin-top: 0.5em;
+    }
+    @media (max-width: 600px) {
+      .title { font-size: 1.35rem; }
+      .dishes-section { grid-template-columns: 1fr; }
+      .logo { width: 80px; height: 80px; }
+      .logo-svg { width: 62px; height: 62px; top: 8px; left: 8px;}
+      .logo-initials { font-size: 1.1rem; }
+      .map-container { width: 95vw; height: 150px; }
+    }
+    footer {
+      background: #e9fbff;
+      color: #27b2b9;
+      text-align: center;
+      padding: 1.1rem 0 0.55rem 0;
+      font-size: 1rem;
+      margin-top: 2.2rem;
+      letter-spacing: 0.01em;
+    }
+    a.phone {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    a.phone:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <!-- Fondo animado: mar real y caballitos de mar -->
+  <div class="sea-bg" aria-hidden="true">
+    <div class="sea-surface"></div>
+    <div class="bubble bubble1"></div>
+    <div class="bubble bubble2"></div>
+    <div class="bubble bubble3"></div>
+    <div class="bubble bubble4"></div>
+    <div class="bubble bubble5"></div>
+    <!-- Caballitos de mar SVG animados -->
+    <div class="seahorse seahorse1">
+      <svg viewBox="0 0 60 110" width="60" height="110">
+        <g>
+          <ellipse cx="34" cy="30" rx="16" ry="22" fill="#ffca6c"/>
+          <path d="M34 30 Q60 45 30 70 Q55 90 30 97 Q40 109 28 100 Q22 94 30 88 Q8 92 20 74 Q9 65 25 55" fill="none" stroke="#fba919" stroke-width="4" />
+          <ellipse cx="41" cy="25" rx="6" ry="9" fill="#ffe2ad"/>
+          <ellipse cx="29" cy="22" rx="3" ry="5" fill="#ffd27c"/>
+          <ellipse cx="46" cy="18" rx="1.7" ry="2.2" fill="#fff"/>
+          <ellipse cx="47" cy="18" rx="0.9" ry="1.1" fill="#262626"/>
+          <ellipse cx="22" cy="65" rx="5" ry="2.5" fill="#ffe2ad" opacity="0.7"/>
+        </g>
+      </svg>
+    </div>
+    <div class="seahorse seahorse2">
+      <svg viewBox="0 0 60 110" width="60" height="110">
+        <g>
+          <ellipse cx="34" cy="30" rx="16" ry="22" fill="#e2acff"/>
+          <path d="M34 30 Q60 45 30 70 Q55 90 30 97 Q40 109 28 100 Q22 94 30 88 Q8 92 20 74 Q9 65 25 55" fill="none" stroke="#a97afb" stroke-width="4" />
+          <ellipse cx="41" cy="25" rx="6" ry="9" fill="#f2d9ff"/>
+          <ellipse cx="29" cy="22" rx="3" ry="5" fill="#c8b4fa"/>
+          <ellipse cx="46" cy="18" rx="1.7" ry="2.2" fill="#fff"/>
+          <ellipse cx="47" cy="18" rx="0.9" ry="1.1" fill="#262626"/>
+          <ellipse cx="22" cy="65" rx="5" ry="2.5" fill="#f2d9ff" opacity="0.7"/>
+        </g>
+      </svg>
+    </div>
+    <div class="seahorse seahorse3">
+      <svg viewBox="0 0 60 110" width="60" height="110">
+        <g>
+          <ellipse cx="34" cy="30" rx="16" ry="22" fill="#84ebc2"/>
+          <path d="M34 30 Q60 45 30 70 Q55 90 30 97 Q40 109 28 100 Q22 94 30 88 Q8 92 20 74 Q9 65 25 55" fill="none" stroke="#19c37d" stroke-width="4" />
+          <ellipse cx="41" cy="25" rx="6" ry="9" fill="#cdfbe9"/>
+          <ellipse cx="29" cy="22" rx="3" ry="5" fill="#b1f7d7"/>
+          <ellipse cx="46" cy="18" rx="1.7" ry="2.2" fill="#fff"/>
+          <ellipse cx="47" cy="18" rx="0.9" ry="1.1" fill="#262626"/>
+          <ellipse cx="22" cy="65" rx="5" ry="2.5" fill="#cdfbe9" opacity="0.7"/>
+        </g>
+      </svg>
+    </div>
+    <div class="seahorse seahorse4">
+      <svg viewBox="0 0 60 110" width="60" height="110">
+        <g>
+          <ellipse cx="34" cy="30" rx="16" ry="22" fill="#ffb9b9"/>
+          <path d="M34 30 Q60 45 30 70 Q55 90 30 97 Q40 109 28 100 Q22 94 30 88 Q8 92 20 74 Q9 65 25 55" fill="none" stroke="#f76d6d" stroke-width="4" />
+          <ellipse cx="41" cy="25" rx="6" ry="9" fill="#ffdede"/>
+          <ellipse cx="29" cy="22" rx="3" ry="5" fill="#ffcdcd"/>
+          <ellipse cx="46" cy="18" rx="1.7" ry="2.2" fill="#fff"/>
+          <ellipse cx="47" cy="18" rx="0.9" ry="1.1" fill="#262626"/>
+          <ellipse cx="22" cy="65" rx="5" ry="2.5" fill="#ffdede" opacity="0.7"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <!-- Fin fondo animado -->
+
+  <header>
+    <div class="logo" aria-label="Logo El Rico Sabor">
+      <!-- SVG Fish logo -->
+      <svg class="logo-svg" viewBox="0 0 64 64" fill="none">
+        <ellipse cx="36" cy="32" rx="22" ry="14" fill="#27b2b9" />
+        <ellipse cx="36" cy="32" rx="16" ry="10" fill="#e9fbff"/>
+        <polygon points="56,32 64,25 64,39" fill="#27b2b9"/>
+        <circle cx="50" cy="30" r="2" fill="#232323"/>
+        <ellipse cx="22" cy="32" rx="6" ry="8" fill="#27b2b9" />
+        <ellipse cx="22" cy="32" rx="4" ry="6" fill="#e9fbff"/>
+        <ellipse cx="19.5" cy="28.5" rx="1.5" ry="2" fill="#fff"/>
+      </svg>
+      <div class="logo-initials">R S</div>
+    </div>
+    <div class="title">El Rico Sabor</div>
+    <div class="subtitle">Sabores y tradiciones peruanas en cada plato</div>
+  </header>
+
+  <section class="dishes-section">
+    <div class="dish" style="animation-delay:0.1s">
+      <img src="https://cdn.pixabay.com/photo/2016/11/29/04/17/ceviche-1869821_1280.jpg" alt="Ceviche Peruano">
+      <div class="dish-title">Ceviche Peruano</div>
+      <div class="dish-desc">Fresco pescado marinado en limón, ají y cebolla morada. El sabor emblemático del Perú.</div>
+      <span class="dish-origin">Origen: Costa peruana, patrimonio cultural del país.</span>
+    </div>
+    <div class="dish" style="animation-delay:0.2s">
+      <img src="https://cdn.pixabay.com/photo/2017/04/23/10/51/lomo-saltado-2255463_1280.jpg" alt="Lomo Saltado">
+      <div class="dish-title">Lomo Saltado</div>
+      <div class="dish-desc">Lomo de res salteado con papas, cebolla y tomate. ¡Un clásico criollo irresistible!</div>
+      <span class="dish-origin">Origen: Fusión de la cocina china y peruana en Lima.</span>
+    </div>
+    <div class="dish" style="animation-delay:0.3s">
+      <img src="https://cdn.pixabay.com/photo/2020/08/18/17/12/aji-de-gallina-5498230_1280.jpg" alt="Ají de Gallina">
+      <div class="dish-title">Ají de Gallina</div>
+      <div class="dish-desc">Pollo deshilachado en salsa cremosa de ají amarillo, acompañado de arroz y aceituna.</div>
+      <span class="dish-origin">Origen: Tradicional de la región andina central del Perú.</span>
+    </div>
+    <div class="dish" style="animation-delay:0.4s">
+      <img src="https://cdn.pixabay.com/photo/2021/04/13/19/36/cause-6172979_1280.jpg" alt="Causa Limeña">
+      <div class="dish-title">Causa Limeña</div>
+      <div class="dish-desc">Puré de papa amarilla con ají, relleno de pollo o atún, servido con palta y huevo.</div>
+      <span class="dish-origin">Origen: Lima, preparado desde la época precolombina.</span>
+    </div>
+    <div class="dish" style="animation-delay:0.5s">
+      <img src="https://comidasperuanas.net/wp-content/uploads/2020/10/Caldo-Verde-Receta.jpg" alt="Caldo Verde Peruano">
+      <div class="dish-title">Caldo Verde</div>
+      <div class="dish-desc">Deliciosa sopa tradicional a base de papas, queso, leche y hierbas aromáticas, especialmente la huacatay, que le da su color y sabor característico.</div>
+      <span class="dish-origin">Origen: Sierra norte del Perú, especialmente Cajamarca y Áncash.</span>
+    </div>
+    <div class="dish" style="animation-delay:0.6s">
+      <img src="https://cdn.pixabay.com/photo/2020/10/11/15/28/papa-a-la-huancaina-5646364_1280.jpg" alt="Papa a la Huancaína">
+      <div class="dish-title">Papa a la Huancaína</div>
+      <div class="dish-desc">Rodajas de papa bañadas en una cremosa salsa de queso fresco, ají amarillo y leche, servidas sobre hojas de lechuga y decoradas con huevo y aceituna.</div>
+      <span class="dish-origin">Origen: Ciudad de Huancayo, en la región andina del centro de Perú.</span>
+    </div>
+  </section>
+
+  <section class="info-section">
+    <div>
+      <span>📍 Ubicación:</span> Jr. Huánuco 123, Perú
+    </div>
+    <div style="margin-top:0.3em;">
+      <span>📞 Contacto:</span> <a class="phone" href="tel:982701723">982701723</a>
+    </div>
+  </section>
+
+  <section class="map-section">
+    <div><strong>Encuéntranos en Perú:</strong></div>
+    <div class="map-container">
+      <iframe 
+        width="100%" height="100%" frameborder="0" style="border:0"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=-76.2419%2C-9.9302%2C-76.2379%2C-9.9272&amp;layer=mapnik&amp;marker=-9.9287,-76.2399"
+        allowfullscreen
+        aria-label="Ubicación en el mapa de Perú"></iframe>
+    </div>
+    <div style="margin-top:0.6em;font-size:0.95em;">
+      <a href="https://www.openstreetmap.org/?mlat=-9.9287&mlon=-76.2399#map=19/-9.9287/-76.2399" target="_blank" rel="noopener" style="color: var(--accent);text-decoration:underline">Ver mapa ampliado</a>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 El Rico Sabor | Sabor y tradición peruana para ti 🇵🇪
+  </footer>
+</body>
+</html>
